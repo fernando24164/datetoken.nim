@@ -1,0 +1,27 @@
+# Nim
+nimcache/
+*.exe
+*.out
+*.o
+*.so
+*.dylib
+*.dll
+bin/
+.nimble/
+tests/test_datetoken
+tests/benchmark
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+.pytest_cache/
+*.egg-info/
+dist/
+build/
+
+# Tools
+.marscode/
+uv.lock
+.env
+.DS_Store

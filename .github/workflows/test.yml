@@ -1,0 +1,31 @@
+name: Tests
+
+on:
+  push:
+    branches:
+      - main
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Cache nimble directory
+        uses: actions/cache@v4
+        with:
+          path: ~/.nimble
+          key: ${{ runner.os }}-nimble-${{ hashFiles('**/nim.cfg') }}-${{ hashFiles('**/nimble.lock') }}
+          restore-keys: |
+            ${{ runner.os }}-nimble-
+
+      - uses: iffy/install-nim@v5
+        with:
+          version: '2.0.x'
+
+      - name: Install dependencies
+        run: nimble install -Y --depsOnly
+
+      - name: Run tests
+        run: nimble test -Y
