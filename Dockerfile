@@ -5,7 +5,9 @@ RUN apt-get update && apt-get install -y \
     python3-dev \
     && rm -rf /var/lib/apt/lists/*
 
-RUN nimble install nimpy -y
+COPY datetoken.nimble .
+
+RUN nimble install -d -y
 
 WORKDIR /app
 COPY . .
